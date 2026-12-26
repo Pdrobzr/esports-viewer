@@ -115,10 +115,16 @@ export function AuthProvider({ children }) {
     }
 
     const trimmedName = String(displayName || '').trim();
+    const redirectOrigin =
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : 'https://esports-viewer-omega.vercel.app';
+
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
+        emailRedirectTo: redirectOrigin,
         data: {
           display_name: trimmedName || email.trim().split('@')[0],
         },
